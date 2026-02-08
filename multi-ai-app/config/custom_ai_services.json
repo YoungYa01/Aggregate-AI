@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Bing",
+    "url": "http://bing.com",
+    "color": "#2e58ff",
+    "icon": "B",
+    "id": "custom_1770544378146_8v1xvf20q"
+  },
+  {
+    "name": "百度",
+    "url": "https://baidu.com",
+    "color": "#4CAF50",
+    "icon": "𪡈",
+    "id": "custom_1770544402115_ims6v0wuq"
+  }
+]
