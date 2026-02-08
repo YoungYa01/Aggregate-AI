@@ -1,8 +1,14 @@
 // 使用window.electron中的fs和path API
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
 const fs = typeof window !== 'undefined' ? window.electron?.fs : null
 
 // 定义pathJoin函数，确保即使window.electron.path.join不可用也能正常工作
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
 const pathJoin = typeof window !== 'undefined' && window.electron?.path?.join
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
   ? window.electron.path.join
   : (...paths: string[]) => {
       return paths.join('/').replace(/\\+/g, '/').replace(/\/+/g, '/')
@@ -13,7 +19,11 @@ const getUserDataPath = (): string => {
   console.log(import.meta.env)
   try {
     // 在渲染进程中，使用window.electron获取用户数据目录
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
     if (typeof window !== 'undefined' && window.electron?.app?.getPath) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       const userDataPath = window.electron.app.getPath('userData')
       if (userDataPath) {
         return userDataPath
@@ -23,7 +33,8 @@ const getUserDataPath = (): string => {
     console.error('Failed to get user data path:', error)
   }
   // 降级方案
-  return pathJoin(import.meta.env['APPDATA'] || '', 'multi-ai-app')
+  const appName = import.meta.env['APP_NAME'] || 'Aggregate AI'
+  return pathJoin(import.meta.env['APPDATA'] || '', appName)
 }
 
 // 配置文件目录

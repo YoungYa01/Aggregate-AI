@@ -377,7 +377,6 @@ const App: React.FC = () => {
   // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
   const renderAddPanel = () => {
     const addFunction = mode === 'free' ? addFreeCard : addStackedView
-    const allServices = aiConfigManager.getAllServices()
     const defaultServices = aiConfigManager.getDefaultServices()
     const customServices = aiConfigManager.getCustomServices()
 

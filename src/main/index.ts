@@ -7,7 +7,8 @@ import * as http from 'http'
 
 // 获取应用图标路径
 const getAppIconPath = (): string => {
-  const iconPath = join(__dirname, '../../resources/icon.png')
+  const iconPath = join(__dirname, '../../resources/favicon.ico')
+  console.log(iconPath)
   if (fs.existsSync(iconPath)) {
     return iconPath
   }
@@ -39,6 +40,9 @@ function createWindow(): void {
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
   })
+
+  // 设置窗口标题
+  mainWindow.setTitle(import.meta.env['APP_NAME'] || 'Aggregate AI')
 
   // 设置窗口图标
   const appIconPath = getAppIconPath()
@@ -325,7 +329,8 @@ function createIndependentWindow(
   `
 
   // 将HTML内容保存到临时文件并加载
-  const tempDir = join(app.getPath('temp'), 'multi-ai-app', 'independent-windows')
+  const appName = import.meta.env['APP_NAME'] || 'Aggregate AI'
+  const tempDir = join(app.getPath('temp'), appName, 'independent-windows')
   if (!fs.existsSync(tempDir)) {
     fs.mkdirSync(tempDir, { recursive: true })
   }
@@ -376,7 +381,7 @@ function createIndependentWindow(
   })
 
   // 尝试获取并设置网站的favicon作为窗口图标
-  independentWindow.webContents.on('page-favicon-updated', (event, favicons) => {
+  independentWindow.webContents.on('page-favicon-updated', (_event, favicons) => {
     if (favicons && favicons.length > 0) {
       const faviconUrl = favicons[0]
       console.log('Favicon updated:', faviconUrl)
@@ -402,7 +407,8 @@ function createIndependentWindow(
 function downloadFavicon(url: string, window: BrowserWindow): void {
   try {
     // 创建临时目录来存储favicon
-    const tempDir = join(app.getPath('temp'), 'multi-ai-app', 'favicons')
+    const appName = import.meta.env['APP_NAME'] || 'Aggregate AI'
+    const tempDir = join(app.getPath('temp'), appName, 'favicons')
     if (!fs.existsSync(tempDir)) {
       fs.mkdirSync(tempDir, { recursive: true })
     }
@@ -461,10 +467,13 @@ app.whenReady().then(() => {
 
   // IPC处理程序：打开独立窗口
 
-  ipcMain.handle('open-independent-window', (_, url: string, title: string, icon?: string, serviceId?: string) => {
-    createIndependentWindow(url, title, icon, serviceId)
-    return true
-  })
+  ipcMain.handle(
+    'open-independent-window',
+    (_, url: string, title: string, icon?: string, serviceId?: string) => {
+      createIndependentWindow(url, title, icon, serviceId)
+      return true
+    }
+  )
 
   createWindow()
 

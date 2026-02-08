@@ -1,6 +1,6 @@
 {
-  "name": "multi-ai-app",
-  "version": "1.0.0",
+  "name": "aggregate-ai",
+  "version": "1.2.3",
   "description": "An Electron application with React and TypeScript",
   "main": "./out/main/index.js",
   "author": "example.com",

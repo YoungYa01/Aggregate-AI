@@ -26,6 +26,8 @@ contextBridge.exposeInMainWorld('electron', {
         return false
       }
     },
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
     mkdirSync: (path: string, options?: any) => {
       try {
         return fs.mkdirSync(path, options)
@@ -66,8 +68,8 @@ contextBridge.exposeInMainWorld('electron', {
   },
   path: {
     join: (...paths: string[]) => path.join(...paths),
-    dirname: (path: string) => path.dirname(path),
-    extname: (path: string) => path.extname(path)
+    dirname: (_path: string) => path.dirname(_path),
+    extname: (_path: string) => path.extname(_path)
   },
   ipcRenderer: {
     send: (channel: string, ...args: any[]) => {

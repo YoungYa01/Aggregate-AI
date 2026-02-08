@@ -1,4 +1,4 @@
-# multi-ai-app
+# Aggregate AI
 
 An Electron application with React and TypeScript
 
